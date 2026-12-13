@@ -145,11 +145,11 @@
     </select>
     <select id="raritySel">
       <option value="">All Rarity</option>
-      <option value="Impossible">❤️🔥 Impossible</option>
-      <option value="Ultra Rare">🦄 Ultra Rare</option>
-      <option value="Rare">💎 Rare</option>
-      <option value="Uncommon">🌿 Uncommon</option>
-      <option value="Common">🟢 Common</option>
+      <option value="impossible">❤️🔥 Impossible</option>
+      <option value="ultra_rare">🦄 Ultra Rare</option>
+      <option value="rare">💎 Rare</option>
+      <option value="uncommon">🌿 Uncommon</option>
+      <option value="common">🟢 Common</option>
     </select>
     <button id="viewGalleryBtn" class="btn active" type="button">🖼️ Gallery</button>
     <button id="viewTableBtn" class="btn" type="button">📋 Table</button>
@@ -510,7 +510,7 @@ function renderTrees() {
     if (z && !(t.zones || []).includes(z)) return false;
     if (g && t.guild_id !== g) return false;
     if (st && !(t.statuses || [t.status]).includes(st)) return false;
-    if (r && (!t.rarity || !t.rarity.label || !t.rarity.label.includes(r))) return false;
+    if (r && (!t.rarity || t.rarity.id !== r)) return false;
     if (activeSeason && !(t.seasons || []).includes(activeSeason)) return false;
     if (q) {
       const blob = `#${t.id} ${t.display_name} ${t.notes} ${t.sizes_raw} ${(t.zone_names || []).join(" ")}`.toLowerCase();
